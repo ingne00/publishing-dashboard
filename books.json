@@ -622,9 +622,9 @@
     },
     {
       "date": "12/11",
-      "task": "파워BI ko 1~6 표지 실측·예스24 경쟁작 80px 줄",
+      "task": "파워BI ko 1~6 표지 실측·경쟁작 80px 줄 → 경미 수정(review/PBI-ko-covers.md)",
       "owner": "대표",
-      "status": "todo",
+      "status": "done",
       "batch": "B1"
     },
     {
@@ -638,6 +638,13 @@
       "date": "12/12",
       "task": "B1 지적 사항 정리 → 파워BI 탭에 수정 요청",
       "owner": "대표",
+      "status": "todo",
+      "batch": "B1"
+    },
+    {
+      "date": "12/12~12/13",
+      "task": "파워BI ko 표지 Codex 수정: 제목 ≤33%, 모니터에 각 권 실제 완성 대시보드, 미리보기 이미지 권당 4장",
+      "owner": "대표·Codex",
       "status": "todo",
       "batch": "B1"
     },
