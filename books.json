@@ -1,0 +1,74 @@
+{
+  "updated": "2026-12-10 23:00 KST",
+  "hold": "2026-12-10 사용자 지시: 모든 플랫폼 게재 보류. 대표 전수 검수 → 수정 → 새 출판 계획 승인 후 재개",
+  "plan": [
+    "B1 한국어 학습서 K1~K4·KSET 전수 검수(내용·표지·상품 페이지·파일) → 이 세션이 수정",
+    "B2 AI 실무서 A0~A4·ASET 전수 검수 → 이 세션이 수정",
+    "B3 포코 en·ja·ko 내용·상품 페이지 검수(표지 v2 통과)",
+    "B4 파워BI ko 1~6 검수 → 파워BI 탭 수정",
+    "B5 파워BI en·ja 판매판 빌드 후 검수(시장별 새 표지)",
+    "B6 그림동화 나머지 17권 ×3언어 표지 v2 원칙으로 재제작·검수",
+    "B7 작품5 1권 3언어, HW 손글씨 종이책, CS 무료 자료 검수",
+    "통과한 책만으로 새 출판 계획(판매처·순서·가격·날짜) → 사용자 승인 후 게재 재개"
+  ],
+  "status_legend": {"live": "✅ 판매 중", "review": "🔍 심사 중", "ready": "⏳ 준비됨", "draft": "📝 초안·비공개", "build": "🛠 제작 중", "none": "· 미등록", "rejected": "⛔ 반려", "unknown": "❓ 확인 필요", "hold": "⏸ 보류"},
+  "review_legend": {"todo": "⬜ 미검수", "doing": "🔄 검수 중", "fix": "🟥 수정 필요", "minor": "🟨 경미 수정", "pass": "🟩 통과"},
+  "series": [
+    {
+      "key": "A",
+      "name": "AI 실무서 (영어, NIGUS)",
+      "books": [
+        {"id": "A0", "title": "When AI Caves", "lang": "en", "price": "$4.99", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "fix", "listing": "todo", "file": "pass"}, "score": "2/12", "note": "표지 R1 실패: \"ChatGPT\" 80px 안 읽힘. 가격 중앙값 $4.49보다 높음. 판매 0"},
+        {"id": "A1", "title": "AI at Work: Finance, Accounting & Procurement", "lang": "en", "price": "$7.99", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "3/10", "note": "가격이 중앙값의 1.8배. 판매 0"},
+        {"id": "A2", "title": "AI at Work: Sales, Marketing & Customer Teams", "lang": "en", "price": "$7.99", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "3/10", "note": ""},
+        {"id": "A3", "title": "AI at Work: HR & Operations", "lang": "en", "price": "$7.99", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "3/10", "note": ""},
+        {"id": "A4", "title": "AI at Work: Documents, Meetings & Spreadsheets", "lang": "en", "price": "$7.99", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "3/10", "note": ""},
+        {"id": "ASET", "title": "AI at Work: The Complete Series", "lang": "en", "price": "$19.99", "stores": {"KDP": "none", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "-", "note": "KDP에는 세트를 내지 않음(규칙 3-4)"}
+      ]
+    },
+    {
+      "key": "K",
+      "name": "한국어 학습서 (영어권 독자, NIGUS)",
+      "books": [
+        {"id": "K1", "title": "Korean Phrases for Travel", "lang": "en", "price": "$5.99", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "minor", "listing": "todo", "file": "pass"}, "score": "6/12", "note": "Amazon \"korean phrases for travel\" 2위. 표지 \"58\" 숫자 80px 안 읽힘. 가격 중앙값 $4.99보다 높음"},
+        {"id": "K2", "title": "Korean Culture Explained", "lang": "en", "price": "$5.99", "stores": {"KDP": "hold", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "-", "note": "KDP 12/13 예정이었으나 보류"},
+        {"id": "K3", "title": "Seoul by Subway", "lang": "en", "price": "$6.99", "stores": {"KDP": "hold", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "-", "note": "KDP 12/13 예정이었으나 보류"},
+        {"id": "K4", "title": "Korean Words for Travel", "lang": "en", "price": "$4.99", "stores": {"KDP": "hold", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "-", "note": "KDP 12/20 예정이었으나 보류"},
+        {"id": "KSET", "title": "Korean for Travelers: Complete 4-Book Set", "lang": "en", "price": "$14.99", "stores": {"KDP": "none", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "-", "note": "KDP에는 세트를 내지 않음"},
+        {"id": "HW", "title": "Korean Handwriting Practice Book (종이책)", "lang": "en", "price": "-", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": "KDP 종이책 B0HSCMNX8K. 경쟁작 조사 전"},
+        {"id": "CS", "title": "Free Hangul Cheat Sheet", "lang": "en", "price": "무료", "stores": {"KDP": "none", "Google Play": "none", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": "유입용 무료 자료"}
+      ]
+    },
+    {
+      "key": "PBI",
+      "name": "「현업 파워BI」 6권 (니그스 / NIGUS / ニグス)",
+      "books": [
+        {"id": "PBI-ko 1~6", "title": "현업 파워BI 1~6 (영업팀 BI 외)", "lang": "ko", "price": "15,900원", "stores": {"유페이퍼": "hold", "Google Play": "none", "Payhip": "none", "Gumroad": "none"}, "review": {"content": "todo", "cover": "minor", "listing": "todo", "file": "pass"}, "score": "8/10", "note": "판매판 완성, epubcheck 6권 0/0. 1권 표지 80px 상위작과 대등, \"파워BI\" 줄 7.5%로 작음. 유페이퍼 재로그인·판매자 인증 필요"},
+        {"id": "PBI-en 1~6", "title": "현업 파워BI 영어판 1~6 (제목 확인 전)", "lang": "en", "price": "$12.99", "stores": {"KDP": "build", "Google Play": "none", "Payhip": "none", "Gumroad": "none"}, "review": {"content": "todo", "cover": "fix", "listing": "todo", "file": "todo"}, "score": "-", "note": "원고 master 완료, 판매판 빌드 전. 영어 표지 없음(미국 관습: 어두운 바탕·POWER BI 대형)"},
+        {"id": "PBI-ja 1~6", "title": "현업 파워BI 일본어판 1~6 (제목 확인 전)", "lang": "ja", "price": "¥1,650", "stores": {"KDP JP": "build", "Google Play": "none", "BOOTH": "none"}, "review": {"content": "todo", "cover": "fix", "listing": "todo", "file": "todo"}, "score": "-", "note": "원고 master 완료, 판매판 빌드 전. 일본어 표지 없음(일본 관습: 흰·주황 바탕·Power BI 라틴 대형·배지)"}
+      ]
+    },
+    {
+      "key": "PB",
+      "name": "자동차 그림동화 32쪽판 20권 (니그스 / NIGUS / ニグス)",
+      "books": [
+        {"id": "포코 en", "title": "Poko the Little Excavator (v2 제목)", "lang": "en", "price": "$2.99", "stores": {"KDP": "hold", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "pass", "listing": "fix", "file": "pass"}, "score": "5/10", "note": "표지 v2 실측 PASS(제목 20.6%, 강한 색 67%). 5MB EPUB v2 epubcheck 0/0. Payhip·Gumroad는 옛 제목·표지로 판매 중. 판매 문구 옛 제목"},
+        {"id": "포코 ja", "title": "ショベルカーの ポコ、なに ほってるの？", "lang": "ja", "price": "¥500", "stores": {"KDP JP": "hold", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "pass", "listing": "todo", "file": "todo"}, "score": "-", "note": "표지 v2 실측 PASS(제목 25%). Kindle Previewer 변환 미확인"},
+        {"id": "포코 ko", "title": "포크레인 포코, 뭘 파니?", "lang": "ko", "price": "3,000원 (부크크 21쪽판 6,500원)", "stores": {"부크크": "live", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "minor", "listing": "todo", "file": "todo"}, "score": "-", "note": "부크크 21쪽판 716365 판매 중(ISBN 9791112391896), 외부 유통 예스24 승인. 세로 표지 v2 있음, 부크크 규격 확인 필요"},
+        {"id": "루리 ko", "title": "루리 32쪽판", "lang": "ko", "price": "-", "stores": {"부크크": "review"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": "720353 심사 중(12/08 제출)"},
+        {"id": "보리 ko", "title": "보리 32쪽판", "lang": "ko", "price": "-", "stores": {"부크크": "draft"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": "720427 임시저장"},
+        {"id": "나머지 17권 ×3언어", "title": "momo·coco·dodo·nari·tani·nuno·bada·beri·dami·daru·hani·kiki·miri·muna·nuri·soli·tori", "lang": "ko/en/ja", "price": "-", "stores": {"KDP": "ready", "부크크": "ready"}, "review": {"content": "todo", "cover": "fix", "listing": "todo", "file": "todo"}, "score": "-", "note": "판매판 파일 있음. 표지는 포코 v1과 같은 방식(연한 수채·작은 제목)이라 v2 원칙으로 다시 만들어야 함"},
+        {"id": "묶음 3-5·6-10·11-15·16-20", "title": "그림동화 묶음 (Payhip·Gumroad)", "lang": "ko/en/ja", "price": "-", "stores": {"Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "-", "note": "Payhip 15건 중 공개 13건(3-5 en·ja 비공개), Gumroad 10건 중 공개 7건(3-5 3언어 비공개)"}
+      ]
+    },
+    {
+      "key": "W5",
+      "name": "작품5 라이트노벨 전자책 1권 (ニグス / NIGUS / 니그스)",
+      "books": [
+        {"id": "작품5 ja", "title": "작품5 1권 일본어판", "lang": "ja", "price": "-", "stores": {"KDP JP": "live", "Google Play": "review", "Kobo": "rejected"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": "Kobo JP 11/17 반려"},
+        {"id": "작품5 en", "title": "작품5 1권 영어판", "lang": "en", "price": "-", "stores": {"KDP": "live", "Kobo": "live", "Google Play": "review"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": ""},
+        {"id": "작품5 ko", "title": "작품5 1권 한국어판", "lang": "ko", "price": "-", "stores": {"부크크": "unknown"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": "11/28 제출본 707693 상태 불명, 새 초안 716366 제출만 남음(보류)"}
+      ]
+    }
+  ]
+}
