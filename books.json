@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 03:45 KST",
+  "updated": "2026-12-11 04:05 KST",
   "hold": "2026-12-10 사용자 지시: 모든 플랫폼 게재 보류. 대표 전수 검수 → 수정 → 새 출판 계획 승인 후 재개",
   "plan": [
     "원칙 표지 최우선: 책마다 Codex 시안 2개 이상 + 미리보기 3~5장(구성물 표현) → 대표가 80px 경쟁작 줄·실제 쪽과 대조해 선택",
@@ -200,7 +200,7 @@
             "Gumroad": "live"
           },
           "review": {
-            "content": "doing",
+            "content": "minor",
             "cover": "todo",
             "listing": "todo",
             "file": "pass"
@@ -221,7 +221,7 @@
             "Gumroad": "live"
           },
           "review": {
-            "content": "todo",
+            "content": "doing",
             "cover": "todo",
             "listing": "todo",
             "file": "pass"
@@ -594,7 +594,7 @@
   "tasks": [
     {
       "date": "2026-12-11",
-      "task": "B2 한국어 학습서 내용 검수 시작(12/13 → 이틀 당김): K1·K2 진행, K3·K4 다음 · 서식 점검 4권 OK",
+      "task": "B2 한국어 학습서 내용 검수(이틀 당김): K2 경미 수정(중6·하12), K1·K3 진행, K4 다음 · 서식 점검 4권 OK",
       "owner": "편집 검수",
       "batch": "B2",
       "status": "doing"
@@ -858,6 +858,14 @@
         "action": "게재 보류 후 전수 검수 → 고친 책만 12/26 계획으로 재출시",
         "owner": "ceo",
         "since": "2026-12-06"
+      },
+      {
+        "sev": "warn",
+        "title": "K2(판매 중: Payhip·Gumroad)에 미성년자 실명·거주지 인용, 저자 1인칭 경험 주장 혼재",
+        "cause": "26장 기사 인용 그대로, 1·25장 'I'm Korean/I'm 34' vs 다른 장 '출처 종합' 문체",
+        "action": "다음 파일 교체 때 익명화·목소리 통일(B2 수정 지시서 최우선). 판매 중지 여부는 사용자 판단",
+        "owner": "ceo",
+        "since": "2026-12-11"
       },
       {
         "sev": "critical",
