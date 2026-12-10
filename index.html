@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>니그스 출판 대시보드</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --bg: #f6f6f4; --card: #ffffff; --tile: #fafaf8; --line: #e4e4e0;
+  --ink: #191919; --ink2: #666666; --ink3: #8a8a85;
+  --c-A: #257de0; --c-K: #f47230; --c-PBI: #00b894; --c-PB: #f2a600; --c-W5: #ee7fac;
+  --accent: #257de0; --good: #0a7d29; --good-bg: #e8f5ec; --bad: #c62828; --bad-bg: #fdecec;
+  --warn: #9a6400; --warn-bg: #fff4dc; --info: #1f5fae; --info-bg: #e7f0fb;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --bg: #121212; --card: #191919; --tile: #202020; --line: #2e2e2e;
+    --ink: #efefef; --ink2: #9c9c9c; --ink3: #7a7a7a;
+    --c-A: #338ced; --c-K: #e76624; --c-PBI: #00a888; --c-PB: #d28e05; --c-W5: #e24d8b;
+    --accent: #338ced; --good: #3fbf62; --good-bg: #183323; --bad: #ef6b6b; --bad-bg: #3a1c1c;
+    --warn: #e0b04a; --warn-bg: #3a2f14; --info: #7fb2f0; --info-bg: #16263a;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--bg); color: var(--ink); min-height: 100vh;
+  font: 14px/1.5 "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; padding: 28px 24px 56px; }
+.wrap { max-width: 1160px; margin: 0 auto; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.02em; }
+.sub { color: var(--ink2); font-size: 13.5px; }
+.banner { margin: 14px 0 0; border-radius: 12px; padding: 10px 14px; background: var(--bad-bg); color: var(--bad); font-size: 13px; font-weight: 600; }
+nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 12px; }
+nav a { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 5px 12px;
+  font-size: 12.5px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+nav a:hover { border-color: var(--ink2); }
+.pf { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 16px; align-items: center; }
+.pf .lb { color: var(--ink2); font-size: 12.5px; margin-right: 4px; }
+.pf button { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 12.5px; cursor: pointer; }
+.pf button span { color: var(--ink3); font-size: 11px; margin-left: 4px; }
+.pf button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--card); font-weight: 600; }
+.pf button[aria-pressed="true"] span { color: var(--card); opacity: .8; }
+.views { display: flex; border-bottom: 1px solid var(--line); margin: 0 0 16px; }
+.views button { border: 0; border-bottom: 2px solid transparent; background: none; color: var(--ink2); font: inherit; font-size: 14px; padding: 8px 14px; cursor: pointer; margin-bottom: -1px; }
+.views button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--ink); font-weight: 700; }
+.dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; flex: none; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.t { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.t .k { color: var(--ink2); font-size: 12.5px; }
+.t .v { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.t .s { color: var(--ink2); font-size: 11.5px; margin-top: 2px; }
+.t.bad .v { color: var(--bad); }
+h3.sec { margin: 22px 0 8px; font-size: 14px; color: var(--ink2); font-weight: 600; }
+.sched { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.sc { background: var(--card); border: 1px solid var(--line); border-top: 3px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.sc.now { border-top-color: var(--accent); }
+.sc .dd { font-weight: 700; font-size: 15px; } .sc .ds { color: var(--ink2); font-size: 12.5px; margin-top: 2px; }
+.grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 18px; }
+.card { min-width: 0; background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; scroll-margin-top: 12px; }
+.cohead { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.colabel { font-size: 12px; letter-spacing: .06em; color: var(--ink2); font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.card h2 { margin: 2px 0 4px; font-size: 19px; letter-spacing: -0.01em; }
+.desc { color: var(--ink2); font-size: 13px; }
+.badges { display: flex; gap: 6px; flex-wrap: wrap; }
+.badge { border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; font-size: 12px; white-space: nowrap; }
+.badge.ok { color: var(--good); background: var(--good-bg); border-color: transparent; }
+.badge.warn { color: var(--warn); background: var(--warn-bg); border-color: transparent; }
+.covers { display: flex; gap: 14px; overflow-x: auto; padding: 14px 2px 6px; }
+.cv { flex: none; width: 112px; text-align: center; cursor: default; }
+.cv .img { width: 112px; height: 168px; border-radius: 6px; background: var(--tile) center/contain no-repeat; border: 1px solid var(--line);
+  box-shadow: 0 2px 8px rgba(0,0,0,.10); position: relative; }
+.cv .img.none { display: flex; align-items: center; justify-content: center; color: var(--ink3); font-size: 11px; }
+.cv .rib { display: inline-block; margin-top: 6px; font-size: 10.5px; font-weight: 700; border-radius: 999px; padding: 1px 7px; border: 1px solid var(--line); }
+.cv .lab { font-size: 12px; font-weight: 600; margin-top: 6px; } .cv .pr { font-size: 11.5px; color: var(--ink2); }
+table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 12px; }
+th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+th { color: var(--ink2); font-weight: 600; font-size: 12px; white-space: nowrap; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.id { font-weight: 700; white-space: nowrap; }
+td.stores { min-width: 150px; }
+.ls { font-size: 11.5px; border-radius: 999px; padding: 1px 8px; white-space: nowrap; display: inline-block; border: 1px solid var(--line); color: var(--ink2); margin: 1px 2px 1px 0; }
+.ok { color: var(--good) !important; background: var(--good-bg) !important; border-color: transparent !important; }
+.fail { color: var(--bad) !important; background: var(--bad-bg) !important; border-color: transparent !important; }
+.warn { color: var(--warn) !important; background: var(--warn-bg) !important; border-color: transparent !important; }
+.info { color: var(--info) !important; background: var(--info-bg) !important; border-color: transparent !important; }
+.muted { color: var(--ink3); }
+.note { color: var(--ink2); font-size: 12.5px; max-width: 360px; }
+.bar { display: flex; height: 22px; border-radius: 6px; overflow: hidden; border: 1px solid var(--line); background: var(--tile); }
+.bar > div { display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 600; min-width: 0; }
+.stage { display: grid; grid-template-columns: 90px 1fr; gap: 10px; align-items: center; margin: 8px 0; font-size: 13px; }
+.legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 12px; color: var(--ink2); margin-top: 6px; }
+.scroll { overflow-x: auto; }
+#tip { position: fixed; pointer-events: none; background: var(--card); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 8px; padding: 6px 9px; font-size: 12.5px; box-shadow: 0 4px 14px rgba(0,0,0,.12); display: none; z-index: 10; max-width: 320px; }
+.foot { color: var(--ink3); font-size: 12px; margin-top: 18px; }
+.hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="viz-root"><div class="wrap">
+  <h1>📚 니그스 출판 대시보드</h1>
+  <div class="sub" id="sub"></div>
+  <div class="banner" id="hold" hidden></div>
+  <nav id="nav"></nav>
+  <div class="pf" id="pf" role="group" aria-label="언어 필터"></div>
+  <div class="views" role="tablist" aria-label="보기 선택" id="views">
+    <button role="tab" aria-selected="true" data-v="series">시리즈별 현황</button>
+    <button role="tab" aria-selected="false" data-v="review">검수 진행</button>
+    <button role="tab" aria-selected="false" data-v="store">판매처별</button>
+  </div>
+  <div class="tiles" id="kpis"></div>
+  <div id="view-series">
+    <h3 class="sec">검수·출판 계획</h3>
+    <div class="sched" id="sched"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+  <div id="view-review" hidden></div>
+  <div id="view-store" hidden></div>
+  <div class="foot" id="foot"></div>
+</div></div>
+<div id="tip"></div>
+<script>
+const D = {"updated": "2026-12-10 23:50 KST", "hold": "2026-12-10 사용자 지시: 모든 플랫폼 게재 보류. 대표 전수 검수 → 수정 → 새 출판 계획 승인 후 재개", "plan": ["표지 최우선: 책마다 Codex로 시안 2개 이상 + 미리보기 이미지 3~5장(구성물 표현) → 대표가 80px 경쟁작 줄·실제 쪽과 대조해 선택", "B1 한국어 학습서 K1~K4·KSET 전수 검수(내용·표지·상품 페이지·파일) → 이 세션이 수정", "B2 AI 실무서 A0~A4·ASET 전수 검수 → 이 세션이 수정", "B3 포코 en·ja·ko 내용·상품 페이지 검수(표지 v2 통과)", "B4 파워BI ko 1~6 검수 → 파워BI 탭 수정", "B5 파워BI en·ja 판매판 빌드 후 검수(시장별 새 표지)", "B6 그림동화 나머지 17권 ×3언어 표지 v2 원칙으로 재제작·검수", "B7 작품5 1권 3언어, HW 손글씨 종이책, CS 무료 자료 검수", "통과한 책만으로 새 출판 계획(판매처·순서·가격·날짜) → 사용자 승인 후 게재 재개"], "status_legend": {"live": "✅ 판매 중", "review": "🔍 심사 중", "ready": "⏳ 준비됨", "draft": "📝 초안·비공개", "build": "🛠 제작 중", "none": "· 미등록", "rejected": "⛔ 반려", "unknown": "❓ 확인 필요", "hold": "⏸ 보류"}, "review_legend": {"todo": "⬜ 미검수", "doing": "🔄 검수 중", "fix": "🟥 수정 필요", "minor": "🟨 경미 수정", "pass": "🟩 통과"}, "series": [{"key": "A", "name": "AI 실무서 (영어, NIGUS)", "books": [{"id": "A0", "title": "When AI Caves", "lang": "en", "price": "$4.99", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "fix", "listing": "todo", "file": "pass"}, "score": "2/12", "note": "표지 R1 실패: \"ChatGPT\" 80px 안 읽힘. 가격 중앙값 $4.49보다 높음. 판매 0", "thumb": "assets/c01.jpg"}, {"id": "A1", "title": "AI at Work: Finance, Accounting & Procurement", "lang": "en", "price": "$7.99", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "3/10", "note": "가격이 중앙값의 1.8배. 판매 0", "thumb": "assets/c02.jpg"}, {"id": "A2", "title": "AI at Work: Sales, Marketing & Customer Teams", "lang": "en", "price": "$7.99", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "3/10", "note": "", "thumb": "assets/c03.jpg"}, {"id": "A3", "title": "AI at Work: HR & Operations", "lang": "en", "price": "$7.99", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "3/10", "note": "", "thumb": "assets/c04.jpg"}, {"id": "A4", "title": "AI at Work: Documents, Meetings & Spreadsheets", "lang": "en", "price": "$7.99", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "3/10", "note": "", "thumb": "assets/c05.jpg"}, {"id": "ASET", "title": "AI at Work: The Complete Series", "lang": "en", "price": "$19.99", "stores": {"KDP": "none", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "-", "note": "KDP에는 세트를 내지 않음(규칙 3-4)", "thumb": "assets/c06.jpg"}]}, {"key": "K", "name": "한국어 학습서 (영어권 독자, NIGUS)", "books": [{"id": "K1", "title": "Korean Phrases for Travel", "lang": "en", "price": "$5.99", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "minor", "listing": "todo", "file": "pass"}, "score": "6/12", "note": "Amazon \"korean phrases for travel\" 2위. 표지 \"58\" 숫자 80px 안 읽힘. 가격 중앙값 $4.99보다 높음", "thumb": "assets/c07.jpg"}, {"id": "K2", "title": "Korean Culture Explained", "lang": "en", "price": "$5.99", "stores": {"KDP": "hold", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "-", "note": "KDP 12/13 예정이었으나 보류", "thumb": "assets/c08.jpg"}, {"id": "K3", "title": "Seoul by Subway", "lang": "en", "price": "$6.99", "stores": {"KDP": "hold", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "-", "note": "KDP 12/13 예정이었으나 보류", "thumb": "assets/c09.jpg"}, {"id": "K4", "title": "Korean Words for Travel", "lang": "en", "price": "$4.99", "stores": {"KDP": "hold", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "-", "note": "KDP 12/20 예정이었으나 보류", "thumb": "assets/c10.jpg"}, {"id": "KSET", "title": "Korean for Travelers: Complete 4-Book Set", "lang": "en", "price": "$14.99", "stores": {"KDP": "none", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "-", "note": "KDP에는 세트를 내지 않음", "thumb": "assets/c11.jpg"}, {"id": "HW", "title": "Korean Handwriting Practice Book (종이책)", "lang": "en", "price": "-", "stores": {"KDP": "live", "Google Play": "review", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": "KDP 종이책 B0HSCMNX8K. 경쟁작 조사 전"}, {"id": "CS", "title": "Free Hangul Cheat Sheet", "lang": "en", "price": "무료", "stores": {"KDP": "none", "Google Play": "none", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": "유입용 무료 자료"}]}, {"key": "PBI", "name": "「현업 파워BI」 6권 (니그스 / NIGUS / ニグス)", "books": [{"id": "PBI-ko 1~6", "title": "현업 파워BI 1~6 (영업팀 BI 외)", "lang": "ko", "price": "15,900원", "stores": {"유페이퍼": "hold", "Google Play": "none", "Payhip": "none", "Gumroad": "none"}, "review": {"content": "todo", "cover": "minor", "listing": "todo", "file": "pass"}, "score": "8/10", "note": "판매판 완성, epubcheck 6권 0/0. 1권 표지 80px 상위작과 대등, \"파워BI\" 줄 7.5%로 작음. 유페이퍼 재로그인·판매자 인증 필요", "thumb": "assets/c14.jpg"}, {"id": "PBI-en 1~6", "title": "현업 파워BI 영어판 1~6 (제목 확인 전)", "lang": "en", "price": "$12.99", "stores": {"KDP": "build", "Google Play": "none", "Payhip": "none", "Gumroad": "none"}, "review": {"content": "todo", "cover": "fix", "listing": "todo", "file": "todo"}, "score": "-", "note": "원고 master 완료, 판매판 빌드 전. 영어 표지 없음(미국 관습: 어두운 바탕·POWER BI 대형)"}, {"id": "PBI-ja 1~6", "title": "현업 파워BI 일본어판 1~6 (제목 확인 전)", "lang": "ja", "price": "¥1,650", "stores": {"KDP JP": "build", "Google Play": "none", "BOOTH": "none"}, "review": {"content": "todo", "cover": "fix", "listing": "todo", "file": "todo"}, "score": "-", "note": "원고 master 완료, 판매판 빌드 전. 일본어 표지 없음(일본 관습: 흰·주황 바탕·Power BI 라틴 대형·배지)"}]}, {"key": "PB", "name": "자동차 그림동화 32쪽판 20권 (니그스 / NIGUS / ニグス)", "books": [{"id": "포코 en", "title": "Poko the Little Excavator (v2 제목)", "lang": "en", "price": "$2.99", "stores": {"KDP": "hold", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "pass", "listing": "fix", "file": "pass"}, "score": "5/10", "note": "표지 v2 실측 PASS(제목 20.6%, 강한 색 67%). 5MB EPUB v2 epubcheck 0/0. Payhip·Gumroad는 옛 제목·표지로 판매 중. 판매 문구 옛 제목", "thumb": "assets/c17.jpg"}, {"id": "포코 ja", "title": "ショベルカーの ポコ、なに ほってるの？", "lang": "ja", "price": "¥500", "stores": {"KDP JP": "hold", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "pass", "listing": "todo", "file": "todo"}, "score": "-", "note": "표지 v2 실측 PASS(제목 25%). Kindle Previewer 변환 미확인", "thumb": "assets/c18.jpg"}, {"id": "포코 ko", "title": "포크레인 포코, 뭘 파니?", "lang": "ko", "price": "3,000원 (부크크 21쪽판 6,500원)", "stores": {"부크크": "live", "Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "minor", "listing": "todo", "file": "todo"}, "score": "-", "note": "부크크 21쪽판 716365 판매 중(ISBN 9791112391896), 외부 유통 예스24 승인. 세로 표지 v2 있음, 부크크 규격 확인 필요", "thumb": "assets/c19.jpg"}, {"id": "루리 ko", "title": "루리 32쪽판", "lang": "ko", "price": "-", "stores": {"부크크": "review"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": "720353 심사 중(12/08 제출)", "thumb": "assets/c20.jpg"}, {"id": "보리 ko", "title": "보리 32쪽판", "lang": "ko", "price": "-", "stores": {"부크크": "draft"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": "720427 임시저장", "thumb": "assets/c21.jpg"}, {"id": "나머지 17권 ×3언어", "title": "momo·coco·dodo·nari·tani·nuno·bada·beri·dami·daru·hani·kiki·miri·muna·nuri·soli·tori", "lang": "ko/en/ja", "price": "-", "stores": {"KDP": "ready", "부크크": "ready"}, "review": {"content": "todo", "cover": "fix", "listing": "todo", "file": "todo"}, "score": "-", "note": "판매판 파일 있음. 표지는 포코 v1과 같은 방식(연한 수채·작은 제목)이라 v2 원칙으로 다시 만들어야 함", "thumb": "assets/c22.jpg"}, {"id": "묶음 3-5·6-10·11-15·16-20", "title": "그림동화 묶음 (Payhip·Gumroad)", "lang": "ko/en/ja", "price": "-", "stores": {"Payhip": "live", "Gumroad": "live"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "pass"}, "score": "-", "note": "Payhip 15건 중 공개 13건(3-5 en·ja 비공개), Gumroad 10건 중 공개 7건(3-5 3언어 비공개)"}]}, {"key": "W5", "name": "작품5 라이트노벨 전자책 1권 (ニグス / NIGUS / 니그스)", "books": [{"id": "작품5 ja", "title": "작품5 1권 일본어판", "lang": "ja", "price": "-", "stores": {"KDP JP": "live", "Google Play": "review", "Kobo": "rejected"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": "Kobo JP 11/17 반려", "thumb": "assets/c24.jpg"}, {"id": "작품5 en", "title": "작품5 1권 영어판", "lang": "en", "price": "-", "stores": {"KDP": "live", "Kobo": "live", "Google Play": "review"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": "", "thumb": "assets/c25.jpg"}, {"id": "작품5 ko", "title": "작품5 1권 한국어판", "lang": "ko", "price": "-", "stores": {"부크크": "unknown"}, "review": {"content": "todo", "cover": "todo", "listing": "todo", "file": "todo"}, "score": "-", "note": "11/28 제출본 707693 상태 불명, 새 초안 716366 제출만 남음(보류)", "thumb": "assets/c26.jpg"}]}], "series_desc": {"A": "직장인용 ChatGPT·Claude 실무서", "K": "한국 여행자를 위한 회화·문화·지하철·단어 책", "PBI": "부서별 실무 파워BI 교재 6권 × 3개 언어", "PB": "얼굴 있는 탈것 주인공 32쪽 그림동화 20권", "W5": "이세계 라이트노벨 1권 3개 언어"}};
+const ST = {live:['판매 중','ok'], review:['심사 중','info'], ready:['준비됨','warn'], draft:['초안','muted'], build:['제작 중','muted'],
+            none:['미등록','muted'], rejected:['반려','fail'], unknown:['확인 필요','fail'], hold:['보류','warn']};
+const RV = {todo:['미검수','muted'], doing:['검수 중','info'], fix:['수정 필요','fail'], minor:['경미 수정','warn'], pass:['통과','ok']};
+const STAGES = [['content','내용'],['cover','표지'],['listing','상품 페이지'],['file','파일']];
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const all = D.series.flatMap(s => s.books.map(b => ({...b, sk: s.key})));
+let lang = 'all';
+const langOk = b => lang === 'all' || b.lang.split('/').includes(lang);
+const chip = (map, k, extra='') => `<span class="ls ${map[k][1]}"${extra}>${map[k][0]}</span>`;
+
+function kpis(list) {
+  const live = list.reduce((n, b) => n + Object.values(b.stores).filter(v => v === 'live').length, 0);
+  const hold = list.filter(b => Object.values(b.stores).includes('hold')).length;
+  const cnt = (st, v) => list.filter(b => b.review[st] === v).length;
+  const T = [
+    ['판매 중 상품', live, '판매처별 등록 수 합계'],
+    ['판매 실적', D.sales_total ?? '0권', D.sales_note ?? '', 'bad'],
+    ['게재 보류', hold + '줄', '검수 통과 전까지 등록 안 함'],
+    ['표지 통과', `${cnt('cover','pass')} / ${list.length}`, `수정 필요 ${cnt('cover','fix')} · 경미 ${cnt('cover','minor')}`],
+    ['내용 검수 완료', `${cnt('content','pass')} / ${list.length}`, '대표 전수 검수'],
+    ['파일 통과', `${cnt('file','pass')} / ${list.length}`, 'epubcheck 등'],
+  ];
+  $('#kpis').innerHTML = T.map(([k, v, s, c]) => `<div class="t ${c||''}"><div class="k">${k}</div><div class="v">${esc(v)}</div><div class="s">${esc(s)}</div></div>`).join('');
+}
+
+function seriesView() {
+  $('#sched').innerHTML = (D.plan || []).map((p, i) => {
+    let [h, ...r] = p.split(' ');
+    if (!/^B\d/.test(h)) { r = [h, ...r]; h = i === 0 ? '원칙' : '마무리'; }
+    return `<div class="sc ${i === 0 ? 'now' : ''}"><div class="dd">${i === 0 ? '지금 · ' : ''}${esc(h)}</div><div class="ds">${esc(r.join(' '))}</div></div>`;
+  }).join('');
+  $('#grid').innerHTML = D.series.map(s => {
+    const list = s.books.filter(langOk);
+    if (!list.length) return '';
+    const live = list.reduce((n, b) => n + Object.values(b.stores).filter(v => v === 'live').length, 0);
+    const hold = list.filter(b => Object.values(b.stores).includes('hold')).length;
+    const covers = list.map(b => {
+      const r = RV[b.review.cover];
+      const img = b.thumb ? `<div class="img" style="background-image:url('${b.thumb}')"></div>` : `<div class="img none">표지 없음</div>`;
+      return `<div class="cv" data-tip="${esc(b.title)}">${img}<span class="rib ${r[1]}">표지 ${r[0]}</span><div class="lab">${esc(b.id)}</div><div class="pr">${esc(b.price)}</div></div>`;
+    }).join('');
+    const rows = list.map(b => `<tr>
+      <td class="id">${esc(b.id)}</td><td>${esc(b.title)}<div class="muted" style="font-size:11.5px">${esc(b.lang)}</div></td>
+      <td class="num">${esc(b.price)}</td>
+      <td class="stores">${Object.entries(b.stores).map(([k, v]) => `<span class="ls ${ST[v][1]}" data-tip="${esc(k)}: ${ST[v][0]}">${esc(k)}</span>`).join('')}</td>
+      ${STAGES.map(([k]) => `<td>${chip(RV, b.review[k])}</td>`).join('')}
+      <td class="num">${esc(b.score)}</td><td class="note">${esc(b.note)}</td></tr>`).join('');
+    return `<section class="card" id="s-${s.key}">
+      <div class="cohead"><div><div class="colabel"><span class="dot" style="background:var(--c-${s.key})"></span>${esc(s.key)}</div>
+        <h2>${esc(s.name)}</h2><div class="desc">${esc((D.series_desc || {})[s.key] || '')}</div></div>
+        <div class="badges"><span class="badge ok">판매 중 ${live}</span>${hold ? `<span class="badge warn">보류 ${hold}</span>` : ''}<span class="badge">${list.length}줄</span></div></div>
+      <div class="covers">${covers}</div>
+      <div class="scroll"><table><thead><tr><th>ID</th><th>제목</th><th class="num">가격</th><th>판매처</th>
+        <th>내용</th><th>표지</th><th>상품</th><th>파일</th><th class="num">판매 가능성</th><th>메모</th></tr></thead><tbody>${rows}</tbody></table></div>
+    </section>`;
+  }).join('');
+}
+
+function reviewView() {
+  const list = all.filter(langOk), n = list.length || 1;
+  const order = ['pass','minor','fix','doing','todo'];
+  const bars = STAGES.map(([k, label]) => {
+    const segs = order.map(v => { const c = list.filter(b => b.review[k] === v).length;
+      return c ? `<div class="${RV[v][1]}" style="width:${c / n * 100}%" data-tip="${label} ${RV[v][0]} ${c}줄">${c}</div>` : ''; }).join('');
+    return `<div class="stage"><div>${label}</div><div class="bar">${segs}</div></div>`;
+  }).join('');
+  const rows = list.map(b => `<tr><td class="id">${esc(b.id)}</td><td>${esc(b.title)}</td>${STAGES.map(([k]) => `<td>${chip(RV, b.review[k])}</td>`).join('')}<td class="num">${esc(b.score)}</td></tr>`).join('');
+  $('#view-review').innerHTML = `<h3 class="sec">단계별 진행 (${list.length}줄)</h3><div class="card">${bars}
+    <div class="legend">${order.map(v => `<span><span class="ls ${RV[v][1]}">${RV[v][0]}</span></span>`).join('')}</div></div>
+    <h3 class="sec">책별 검수표</h3><div class="card scroll"><table><thead><tr><th>ID</th><th>제목</th><th>내용</th><th>표지</th><th>상품</th><th>파일</th><th class="num">판매 가능성</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function storeView() {
+  const list = all.filter(langOk);
+  const stores = [...new Set(list.flatMap(b => Object.keys(b.stores)))];
+  const keys = Object.keys(ST);
+  const rows = stores.map(s => {
+    const c = k => list.filter(b => b.stores[s] === k);
+    return `<tr><td class="id">${esc(s)}</td>${keys.map(k => { const L = c(k); return `<td class="num">${L.length ? `<span class="ls ${ST[k][1]}" data-tip="${esc(L.map(b => b.id).join(', '))}">${L.length}</span>` : '<span class="muted">·</span>'}</td>`; }).join('')}</tr>`;
+  }).join('');
+  $('#view-store').innerHTML = `<h3 class="sec">판매처 × 상태 (숫자에 마우스를 올리면 책 목록)</h3><div class="card scroll"><table><thead><tr><th>판매처</th>${keys.map(k => `<th class="num">${ST[k][0]}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+}
+
+function render() { const list = all.filter(langOk); kpis(list); seriesView(); reviewView(); storeView(); }
+
+$('#sub').textContent = `마지막 갱신 ${D.updated} · 책·언어 ${all.length}줄 · 시리즈 ${D.series.length}개`;
+if (D.hold) { $('#hold').hidden = false; $('#hold').textContent = '⏸ 게재 보류 중 — ' + D.hold; }
+$('#nav').innerHTML = D.series.map(s => `<a href="#s-${s.key}"><span class="dot" style="background:var(--c-${s.key})"></span>${esc(s.name.split(' (')[0])}</a>`).join('');
+const langs = [['all','전체'],['en','영어'],['ja','일본어'],['ko','한국어']];
+$('#pf').innerHTML = '<span class="lb">언어</span>' + langs.map(([k, l]) => `<button aria-pressed="${k === 'all'}" data-l="${k}">${l}<span>${k === 'all' ? all.length : all.filter(b => b.lang.split('/').includes(k)).length}</span></button>`).join('');
+$('#pf').onclick = e => { const b = e.target.closest('button'); if (!b) return; lang = b.dataset.l;
+  document.querySelectorAll('#pf button').forEach(x => x.setAttribute('aria-pressed', x === b)); render(); };
+$('#views').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+  document.querySelectorAll('#views button').forEach(x => x.setAttribute('aria-selected', x === b));
+  ['series','review','store'].forEach(v => $('#view-' + v).hidden = v !== b.dataset.v); };
+const tip = $('#tip');
+document.addEventListener('mousemove', e => { const t = e.target.closest('[data-tip]');
+  if (!t) { tip.style.display = 'none'; return; }
+  tip.textContent = t.dataset.tip; tip.style.display = 'block'; tip.style.left = (e.clientX + 14) + 'px'; tip.style.top = (e.clientY + 14) + 'px'; });
+$('#foot').textContent = '판매 가능성: 수요·노출·썸네일·가격·차별점·실적 각 0~2점(4주 미만은 10점 만점). 9점 이상 계속 / 5~8 고쳐서 계속 / 4 이하 접기 검토. 표지 기준: book-cover-design R1~R15(80px 썸네일 실측). 원본 데이터 books.json, 생성 build.py.';
+render();
+</script>
+</body>
+</html>
