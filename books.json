@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 19:50 KST",
+  "updated": "2026-12-11 20:10 KST",
   "hold": "2026-12-10 사용자 지시: 모든 플랫폼 게재 보류. 대표 전수 검수 → 수정 → 새 출판 계획 승인 후 재개",
   "plan": [
     "원칙 표지 최우선: 책마다 Codex 시안 2개 이상 + 미리보기 3~5장(구성물 표현) → 대표가 80px 경쟁작 줄·실제 쪽과 대조해 선택",
@@ -68,13 +68,13 @@
             "Gumroad": "live"
           },
           "review": {
-            "content": "fix",
+            "content": "minor",
             "cover": "todo",
             "listing": "todo",
             "file": "pass"
           },
           "score": "3/10",
-          "note": "가격이 중앙값의 1.8배. 판매 0 / 12/11 내용 검수 경미(상0·중4·하9): 12장 표 1칸, Copilot 표기, 14장 실제 주+가상 세법, 자문 아님 고지 앞으로",
+          "note": "가격이 중앙값의 1.8배. 판매 0 / 12/11 내용 검수 경미(상0·중4·하9): 12장 표 1칸, Copilot 표기, 14장 실제 주+가상 세법, 자문 아님 고지 앞으로 / 12/11 수정 완료 dist b2427e07(epubcheck 0, 집계 일치): 12장 $524.50, 14장 State A/B, 자문 아님 고지 3곳, 시리즈 페이지. 표지(VERIFIED)는 표지 작업 때",
           "thumb": "assets/c02.jpg"
         },
         {
@@ -89,7 +89,7 @@
             "Gumroad": "live"
           },
           "review": {
-            "content": "minor",
+            "content": "fix",
             "cover": "todo",
             "listing": "todo",
             "file": "pass"
