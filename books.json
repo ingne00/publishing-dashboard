@@ -336,7 +336,7 @@
             "file": "pass"
           },
           "score": "8/10",
-          "note": "4단계 게이트 통과(12/11) — 최종 dist d266ebbc, 서식 결함 0, 표지 v2, 상품 꾸러미 store/PBI-ko. 출간 전 Desktop 확인 4건 일치(12/11). 12/26 계획 1순위",
+          "note": "4단계 게이트 통과(12/11) — 최종 dist d266ebbc(4권만 12/11 bd735dad — 엑셀에서 분석 조건 1문장, diff 확인), 서식 결함 0, 표지 v2, 상품 꾸러미 store/PBI-ko. 출간 전 Desktop 확인 4건 일치(12/11). 12/26 계획 1순위",
           "thumb": "assets/c14.jpg"
         },
         {
