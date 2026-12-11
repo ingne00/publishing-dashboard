@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 20:30 KST",
+  "updated": "2026-12-11 20:50 KST",
   "hold": "2026-12-10 사용자 지시: 모든 플랫폼 게재 보류. 대표 전수 검수 → 수정 → 새 출판 계획 승인 후 재개",
   "plan": [
     "원칙 표지 최우선: 책마다 Codex 시안 2개 이상 + 미리보기 3~5장(구성물 표현) → 대표가 80px 경쟁작 줄·실제 쪽과 대조해 선택",
@@ -352,7 +352,7 @@
           },
           "review": {
             "content": "doing",
-            "cover": "doing",
+            "cover": "pass",
             "listing": "todo",
             "file": "fix"
           },
@@ -371,7 +371,7 @@
           },
           "review": {
             "content": "doing",
-            "cover": "doing",
+            "cover": "pass",
             "listing": "todo",
             "file": "fix"
           },
