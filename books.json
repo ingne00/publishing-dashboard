@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 17:10 KST",
+  "updated": "2026-12-11 17:40 KST",
   "hold": "2026-12-10 사용자 지시: 모든 플랫폼 게재 보류. 대표 전수 검수 → 수정 → 새 출판 계획 승인 후 재개",
   "plan": [
     "원칙 표지 최우선: 책마다 Codex 시안 2개 이상 + 미리보기 3~5장(구성물 표현) → 대표가 80px 경쟁작 줄·실제 쪽과 대조해 선택",
@@ -68,13 +68,13 @@
             "Gumroad": "live"
           },
           "review": {
-            "content": "doing",
+            "content": "minor",
             "cover": "todo",
             "listing": "todo",
             "file": "pass"
           },
           "score": "3/10",
-          "note": "가격이 중앙값의 1.8배. 판매 0",
+          "note": "가격이 중앙값의 1.8배. 판매 0 / 12/11 내용 검수 경미(상0·중4·하9): 12장 표 1칸, Copilot 표기, 14장 실제 주+가상 세법, 자문 아님 고지 앞으로",
           "thumb": "assets/c02.jpg"
         },
         {
@@ -89,7 +89,7 @@
             "Gumroad": "live"
           },
           "review": {
-            "content": "todo",
+            "content": "doing",
             "cover": "todo",
             "listing": "todo",
             "file": "pass"
@@ -352,7 +352,7 @@
           },
           "review": {
             "content": "doing",
-            "cover": "fix",
+            "cover": "doing",
             "listing": "todo",
             "file": "todo"
           },
@@ -371,7 +371,7 @@
           },
           "review": {
             "content": "doing",
-            "cover": "fix",
+            "cover": "doing",
             "listing": "todo",
             "file": "todo"
           },
@@ -592,6 +592,13 @@
     "W5": "이세계 라이트노벨 1권 3개 언어"
   },
   "tasks": [
+    {
+      "date": "2026-12-11",
+      "task": "파워BI en/ja 시장별 표지 12장 Codex 시작(US 어두운 바탕 POWER BI 대형 / JP 흰·주황 Power BI 라틴 대형)",
+      "owner": "표지(Codex)",
+      "batch": "B5",
+      "status": "doing"
+    },
     {
       "date": "2026-12-11",
       "task": "B5 파워BI en/ja 판매판 당겨 시작(12/18 → 12/11): 파워BI 탭 제목 안 → 관제 승인 → Codex 시장별 표지 / 판매판 빌드·서식 결함 2건 수정",
@@ -1282,6 +1289,11 @@
         "d": "2026-12-11",
         "t": "파워BI ko 출간 준비 완료(Desktop 확인 일치), B5 en/ja를 12/18에서 12/11로 당김",
         "why": "한국어판 게이트 통과로 파워BI 탭 여유, 시장별 표지가 en/ja의 병목"
+      },
+      {
+        "d": "2026-12-11",
+        "t": "파워BI en/ja 제목 승인(2건 변경): EN 4권 'Finance & Accounting Teams', JA 머리 '現場のPower BI'",
+        "why": "Packt『Power BI for Finance』, 技術評論社『Microsoft Power BI[実践]入門』과 겹침 회피"
       }
     ]
   }
