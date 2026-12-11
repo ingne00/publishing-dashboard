@@ -39,7 +39,7 @@
           "id": "A0",
           "title": "When AI Caves",
           "lang": "en",
-          "price": "$4.99",
+          "price": "$2.99",
           "stores": {
             "KDP": "live",
             "Google Play": "review",
@@ -60,7 +60,7 @@
           "id": "A1",
           "title": "AI at Work: Finance, Accounting & Procurement",
           "lang": "en",
-          "price": "$7.99",
+          "price": "$4.99",
           "stores": {
             "KDP": "live",
             "Google Play": "review",
@@ -81,7 +81,7 @@
           "id": "A2",
           "title": "AI at Work: Sales, Marketing & Customer Teams",
           "lang": "en",
-          "price": "$7.99",
+          "price": "$4.99",
           "stores": {
             "KDP": "live",
             "Google Play": "review",
@@ -102,7 +102,7 @@
           "id": "A3",
           "title": "AI at Work: HR & Operations",
           "lang": "en",
-          "price": "$7.99",
+          "price": "$4.99",
           "stores": {
             "KDP": "live",
             "Google Play": "review",
@@ -123,7 +123,7 @@
           "id": "A4",
           "title": "AI at Work: Documents, Meetings & Spreadsheets",
           "lang": "en",
-          "price": "$7.99",
+          "price": "$4.99",
           "stores": {
             "KDP": "live",
             "Google Play": "review",
@@ -144,7 +144,7 @@
           "id": "ASET",
           "title": "AI at Work: The Complete Series",
           "lang": "en",
-          "price": "$19.99",
+          "price": "$12.99",
           "stores": {
             "KDP": "none",
             "Google Play": "review",
@@ -171,7 +171,7 @@
           "id": "K1",
           "title": "Korean Phrases for Travel",
           "lang": "en",
-          "price": "$5.99",
+          "price": "$2.99",
           "stores": {
             "KDP": "live",
             "Google Play": "review",
@@ -192,7 +192,7 @@
           "id": "K2",
           "title": "Korean Culture Explained",
           "lang": "en",
-          "price": "$5.99",
+          "price": "$4.99",
           "stores": {
             "KDP": "hold",
             "Google Play": "review",
@@ -213,7 +213,7 @@
           "id": "K3",
           "title": "Seoul by Subway",
           "lang": "en",
-          "price": "$6.99",
+          "price": "$4.99",
           "stores": {
             "KDP": "hold",
             "Google Play": "review",
@@ -255,7 +255,7 @@
           "id": "KSET",
           "title": "Korean for Travelers: Complete 4-Book Set",
           "lang": "en",
-          "price": "$14.99",
+          "price": "$9.99",
           "stores": {
             "KDP": "none",
             "Google Play": "review",
@@ -322,7 +322,7 @@
           "id": "PBI-ko 1~6",
           "title": "현업 파워BI 1~6 (영업팀 BI 외)",
           "lang": "ko",
-          "price": "15,900원",
+          "price": "12,900원",
           "stores": {
             "유페이퍼": "hold",
             "Google Play": "none",
@@ -343,7 +343,7 @@
           "id": "PBI-en 1~6",
           "title": "현업 파워BI 영어판 1~6 (제목 확인 전)",
           "lang": "en",
-          "price": "$12.99",
+          "price": "$9.99 (진입, 리뷰 10개 뒤 $12.99)",
           "stores": {
             "KDP": "build",
             "Google Play": "none",
@@ -363,7 +363,7 @@
           "id": "PBI-ja 1~6",
           "title": "현업 파워BI 일본어판 1~6 (제목 확인 전)",
           "lang": "ja",
-          "price": "¥1,650",
+          "price": "¥980 (진입, 리뷰 10개 뒤 ¥1,650)",
           "stores": {
             "KDP JP": "build",
             "Google Play": "none",
@@ -1031,6 +1031,16 @@
         ]
       },
       {
+        "title": "싸게 시작 → 리뷰 10개 → 올리기 (A0 $2.99, K1 $2.99, 세트 2종 반값, 파워BI en $9.99·ja ¥980·ko 12,900원)",
+        "hypothesis": "리뷰 0개 책은 시장 중앙값에서 선택받기 어렵다. 진입가를 낮추면 첫 판매와 리뷰가 빨라진다.",
+        "success": "4주 안에 판매처별 첫 판매, 리뷰 10개 도달 책은 한 단계 인상",
+        "status": "approved",
+        "check": "교체 완료일+28일",
+        "kill": "올린 뒤 4주 판매가 절반 넘게 줄면 되돌림",
+        "owner": "관제",
+        "ice": "research/2026-12-11_price_review.md"
+      },
+      {
         "title": "4단계 게이트로 재작업 줄이기",
         "hypothesis": "검수 게이트를 통과한 뒤 내면 반려·교체가 줄어든다",
         "success": "보류 해제 후 4주간 반려·파일 교체 0건",
@@ -1231,6 +1241,11 @@
       }
     ],
     "decisions": [
+      {
+        "d": "2026-12-11",
+        "t": "가격 승인: A0·K1 $2.99, AI SET $12.99, K SET $9.99, 파워BI en $9.99·ja ¥980·ko 12,900원",
+        "why": "선택 먼저(리뷰 확보) 뒤 리뷰 10개·평균 4.0이면 인상. research/2026-12-11_price_review.md"
+      },
       {
         "d": "2026-12-11",
         "t": "우선순위·작업 순서 확정: ① 품질 문제 책부터 검수·수정 ② 책 소개 보강 ③ 표지 수정 ④ 판매 채널 확대 ⑤ 채널 유입 극대화",
