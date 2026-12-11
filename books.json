@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 18:00 KST",
+  "updated": "2026-12-11 18:30 KST",
   "hold": "2026-12-10 사용자 지시: 모든 플랫폼 게재 보류. 대표 전수 검수 → 수정 → 새 출판 계획 승인 후 재개",
   "plan": [
     "원칙 표지 최우선: 책마다 Codex 시안 2개 이상 + 미리보기 3~5장(구성물 표현) → 대표가 80px 경쟁작 줄·실제 쪽과 대조해 선택",
@@ -89,13 +89,13 @@
             "Gumroad": "live"
           },
           "review": {
-            "content": "doing",
+            "content": "minor",
             "cover": "todo",
             "listing": "todo",
             "file": "pass"
           },
           "score": "3/10",
-          "note": "",
+          "note": "12/11 내용 검수 경미(상0·중6·하13, 숫자 불일치 0): 맞춤 지침 신뢰도 점수, 7장 pushback 정의 밖 집계(7/14→6/13), 날짜·재시험, Copilot 표기, 자문 아님 고지",
           "thumb": "assets/c03.jpg"
         },
         {
@@ -110,7 +110,7 @@
             "Gumroad": "live"
           },
           "review": {
-            "content": "todo",
+            "content": "doing",
             "cover": "todo",
             "listing": "todo",
             "file": "pass"
