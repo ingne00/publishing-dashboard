@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 18:30 KST",
+  "updated": "2026-12-11 19:00 KST",
   "hold": "2026-12-10 사용자 지시: 모든 플랫폼 게재 보류. 대표 전수 검수 → 수정 → 새 출판 계획 승인 후 재개",
   "plan": [
     "원칙 표지 최우선: 책마다 Codex 시안 2개 이상 + 미리보기 3~5장(구성물 표현) → 대표가 80px 경쟁작 줄·실제 쪽과 대조해 선택",
@@ -179,7 +179,7 @@
             "Gumroad": "live"
           },
           "review": {
-            "content": "fix",
+            "content": "doing",
             "cover": "minor",
             "listing": "todo",
             "file": "pass"
@@ -242,13 +242,13 @@
             "Gumroad": "live"
           },
           "review": {
-            "content": "fix",
+            "content": "minor",
             "cover": "minor",
             "listing": "todo",
             "file": "pass"
           },
           "score": "-",
-          "note": "KDP 12/20 예정이었으나 보류",
+          "note": "KDP 12/20 예정이었으나 보류 / 12/11 R4 수정 완료 c99c96a1, dist b3081f55: 예문 로마자 192곳, 중복 9쌍→알레르기·식이 단어(15장 모음)+안전 고지, 6부 Talking with Korean Friends. 음성 사이트 로컬만(push는 게재 재개 때)",
           "thumb": "assets/c10.jpg"
         },
         {
@@ -1302,6 +1302,11 @@
         "d": "2026-12-11",
         "t": "파워BI en/ja 제목 승인(2건 변경): EN 4권 'Finance & Accounting Teams', JA 머리 '現場のPower BI'",
         "why": "Packt『Power BI for Finance』, 技術評論社『Microsoft Power BI[実践]入門』과 겹침 회피"
+      },
+      {
+        "d": "2026-12-11",
+        "t": "K4 알레르기 단어는 15장 Food에 모으고 장별 카드 수 불균형(8~15장) 허용",
+        "why": "교통·사무실 장에 알레르기 단어를 넣으면 어색함. 총 360장 유지로 표지 약속은 그대로"
       }
     ]
   }
