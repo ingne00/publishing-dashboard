@@ -2,4 +2,4 @@
 
 👉 **https://ingne00.github.io/publishing-dashboard/**
 
-마지막 갱신 2026-12-11 20:10 KST. 원본 데이터 `books.json`, 생성 `python build.py`.
+마지막 갱신 2026-12-11 20:30 KST. 원본 데이터 `books.json`, 생성 `python build.py`.
