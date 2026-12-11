@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 23:20 KST",
+  "updated": "2026-12-11 23:50 KST",
   "hold": "2026-12-10 사용자 지시: 모든 플랫폼 게재 보류. 대표 전수 검수 → 수정 → 새 출판 계획 승인 후 재개",
   "plan": [
     "원칙 표지 최우선: 책마다 Codex 시안 2개 이상 + 미리보기 3~5장(구성물 표현) → 대표가 80px 경쟁작 줄·실제 쪽과 대조해 선택",
@@ -47,7 +47,7 @@
             "Gumroad": "live"
           },
           "review": {
-            "content": "minor",
+            "content": "fix",
             "cover": "fix",
             "listing": "todo",
             "file": "pass"
@@ -131,13 +131,13 @@
             "Gumroad": "live"
           },
           "review": {
-            "content": "fix",
+            "content": "minor",
             "cover": "todo",
             "listing": "todo",
             "file": "pass"
           },
           "score": "3/10",
-          "note": "12/11 내용 검수 경미(상0·중5·하9, 숫자 0): 재시험 12회 미집계, 19장 FILTER 수식 Excel 오류 설명, Copilot 표기, 고지",
+          "note": "12/11 내용 검수 경미(상0·중5·하9, 숫자 0): 재시험 12회 미집계, 19장 FILTER 수식 Excel 오류 설명, Copilot 표기, 고지 / 12/11 수정 완료 16ff2fd3: 19장 Excel FILTER(Excel COM 확인), 재시험 12회 반영, 신뢰도 점수 한 방향, A0 대조 일치",
           "thumb": "assets/c05.jpg"
         },
         {
