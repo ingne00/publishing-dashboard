@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-11 23:00 KST",
+  "updated": "2026-12-12 10:30 KST",
   "hold": "2026-12-10 사용자 지시: 모든 플랫폼 게재 보류. 대표 전수 검수 → 수정 → 새 출판 계획 승인 후 재개",
   "plan": [
     "원칙 표지 최우선: 책마다 Codex 시안 2개 이상 + 미리보기 3~5장(구성물 표현) → 대표가 80px 경쟁작 줄·실제 쪽과 대조해 선택",
@@ -592,6 +592,20 @@
     "W5": "이세계 라이트노벨 1권 3개 언어"
   },
   "tasks": [
+    {
+      "date": "2026-12-14",
+      "task": "KDP 심사(12/12 가격·키워드) 끝난 뒤: K1 새 EPUB·v2 표지 업로드, Kindle 설명 406→413, 인도 가격 US 연동(A1~A4 ₹599→₹463, K1 ₹555→₹277). kdp_relaunch.py K1 content / details nodesc fix406 / 가격 / publish",
+      "owner": "판매처 작업",
+      "batch": "재출시",
+      "status": "todo"
+    },
+    {
+      "date": "2026-12-12",
+      "task": "한국어 상품 재업로드(Netlify 링크): Payhip·Gumroad K1~K4·K SET·HW·치트시트 14개 교체 완료. HW 종이책 본문 교체는 미리보기 확인 중. Google Play는 계정 검토 중(약 30일)",
+      "owner": "판매처 작업",
+      "batch": "재출시",
+      "status": "doing"
+    },
     {
       "date": "2026-12-11",
       "task": "재출시 9권(A0~A4·K1~K4) 판매처 교체: 새 표지·파일·설명·가격·키워드 (Payhip·Gumroad·KDP A0~A4·K1), 대조군 포함 테스트 9 반영, 기록 store/relaunch-2026-12-11.md",
