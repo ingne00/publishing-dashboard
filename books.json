@@ -1057,6 +1057,14 @@
         "action": "B7(12/24) 때 조사",
         "owner": "ceo",
         "since": "2026-12-10"
+      },
+      {
+        "sev": "warn",
+        "title": "파워BI ja 6권 12-8 일치 행 수 17,386(10진 계산) vs 17,385(double) — Desktop 확인 필요",
+        "cause": "Power BI Decimal Number는 double. ja만 27행이 경계에 걸림(ko·en은 영향 없음)",
+        "action": "사용자가 Desktop에서 확인 → 17,385면 ja ch12·model_spec·numbers·g12 수정 후 ja_06 재빌드(목록 inbox에 있음)",
+        "owner": "사용자",
+        "since": "2026-12-12"
       }
     ],
     "experiments": [
@@ -1285,6 +1293,11 @@
       }
     ],
     "decisions": [
+      {
+        "d": "2026-12-12",
+        "t": "파워BI en/ja 12권 그림 완료·최종 판매판 빌드(epubcheck 0, Netlify 링크, ingne00 0). 업로드는 12/26 계획 승인까지 보류",
+        "why": "PBI2 보고 inbox/2026-12-12_pbi_en_ja_final_build_and_12-8.md"
+      },
       {
         "d": "2026-12-12",
         "t": "Payhip·Gumroad 22개 상품 v4 표지·새 파일·썸네일 교체 완료 (가격·설명 그대로)",
