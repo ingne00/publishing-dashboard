@@ -284,13 +284,13 @@
             "Gumroad": "live"
           },
           "review": {
-            "content": "todo",
+            "content": "minor",
             "cover": "todo",
             "listing": "todo",
-            "file": "todo"
+            "file": "minor"
           },
           "score": "-",
-          "note": "KDP 종이책 B0HSCMNX8K. 경쟁작 조사 전"
+          "note": "KDP 종이책 B0HSCMNX8K. 경쟁작 조사 전 / 12/16 검수(review/HW-2026-12-16.md, 판매본 stores_update/v5 133p·종이책 108p): 자모 40쪽 획순·84블록·399음절·단어 120·문구 40·퀴즈 정답 오류 0, 여백·폰트·github 0 통과, 음성 사이트 여성·남성 전환 있음(표지 문구 사실). 경미: 2쪽·108쪽이 말하는 연락처가 어디에도 없음(우선), 종이책 104쪽 격자 테두리 흐림, 파트 표지 장식 글자 크기 불일치, 33쪽 ㅡ 설명, 치트시트의 '24 blank sheets'(실제 27)·'US Letter and A4' 문구"
         },
         {
           "id": "CS",
@@ -310,7 +310,7 @@
             "file": "pass"
           },
           "score": "-",
-          "note": "유입용 무료 자료 / 12/16 관제 검수(v5 판매본 stores_update/v5): 자모·399음절표·로마자 정확, github 0, 클릭 링크·QR→netlify /hw/ 200. 경미: 쪽 번호가 워크북 번호(5·6·101·102), 2쪽 \"Part 5\" 참조. 사람 확인: \"30-day money-back guarantee\" 약속이 판매처 정책과 맞는지"
+          "note": "유입용 무료 자료 / 12/16 관제 검수(v5 판매본 stores_update/v5): 자모·399음절표·로마자 정확, github 0, 클릭 링크·QR→netlify /hw/ 200. 경미: 쪽 번호가 워크북 번호(5·6·101·102), 2쪽 \"Part 5\" 참조. 사람 확인: \"30-day money-back guarantee\" 약속이 판매처 정책과 맞는지 / 치트시트 주장 대조: 133쪽·84블록·120단어·40문구·퀴즈 4 일치, 빈 연습장 24→실제 27, 'Prints on US Letter and A4'는 완화 필요"
         }
       ]
     },
@@ -1111,6 +1111,15 @@
         "owner": "ceo",
         "since": "2026-12-15",
         "status": "doing"
+      },
+      {
+        "sev": "warn",
+        "title": "손글씨책(HW, 판매 중) 연락처 없음 — 2쪽 '마지막 쪽 연락처', 108쪽 '오류 알려 달라'인데 실제 연락처 0",
+        "cause": "초판 제작 때 연락처 줄 누락, 12/12 v5 교체 때도 안 잡힘",
+        "action": "표준 판권 문구(문제 '판권면 AI 활용 고지·연락처')와 함께 연락처 넣고 v6 → 디지털·종이책 교체는 12/26 계획",
+        "owner": "ceo",
+        "since": "2026-12-16",
+        "status": "open"
       }
     ],
     "experiments": [
