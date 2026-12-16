@@ -1129,10 +1129,12 @@
         "sev": "warn",
         "title": "환불 없음 결정과 판매 화면이 다름 — Gumroad 손글씨책 설명에 30일 전액 환불 약속, Gumroad 계정 기본값도 30일",
         "cause": "초기 상품 설명에 환불 보장을 넣음. Gumroad 계정 단위 정책은 Gumroad가 관리해 잠겨 있고 상품별로만 설정 가능",
-        "action": "승인 뒤 HW 설명 문장 삭제, 상품 편집기에서 상품별 환불 정책 설정. Gumroad 공개 페이지 34개 중 문구는 HW 1개뿐, Payhip은 HW만 확인(없음)",
+        "action": "HW 설명의 환불 문장 삭제, 판매 중인 출판 상품 20개에 상품별 No refunds allowed 설정. 미공개 초안 3개는 공개할 때 설정. Payhip은 HW 외 상품 문구 미확인",
         "owner": "ceo",
         "since": "2026-12-16",
-        "status": "open"
+        "status": "done",
+        "done": "2026-12-16",
+        "evidence": "Gumroad 공개 페이지 20개에서 No refunds allowed 확인, 환불 약속 문구 0건"
       }
     ],
     "experiments": [
