@@ -1137,6 +1137,15 @@
         "status": "done",
         "done": "2026-12-16",
         "evidence": "Gumroad 손글씨책 공개 페이지 환불 문구 0건(12/16)"
+      },
+      {
+        "sev": "warn",
+        "title": "그림동화 19권 판매 PDF와 묶음 ZIP 판권 면에 '발행일 추후 확정·유통처 Payhip/Gumroad'",
+        "cause": "포코와 같은 초판 문구가 나머지 19권에도 남음",
+        "action": "PDF 76개 수정·관제 통과(12/17). 묶음 ZIP 12개를 새 판권으로 제작 중 → 검수·사용자 승인 뒤 판매 중 묶음 14개 교체",
+        "owner": "review",
+        "since": "2026-12-17",
+        "status": "doing"
       }
     ],
     "experiments": [
