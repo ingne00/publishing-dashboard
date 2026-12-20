@@ -537,7 +537,7 @@
             "file": "pass"
           },
           "score": "-",
-          "note": "Payhip 15건 중 공개 13건(3-5 en·ja 비공개), Gumroad 10건 중 공개 7건(3-5 3언어 비공개) / 12/17 판매 중 묶음 14개 첫 그림을 새 소리 스티커 표지로 교체(사용자 승인) / 12/20 Gumroad 점검: 3-5권 세트 ko·en·ja 3개는 Unpublished(공개 상점에 없음), 6-10·11-15·16-20은 공개 / 12/20 사용자 승인으로 3-5 세트 5곳 공개 완료: 상점 파일이 12/8 v1이었음 → en·ko v2, ja v3로 교체, 첫 그림 set_3-5 스티커 표지, ko·ja 설명을 해당 언어로 새로 씀(Payhip ko jW5yt 설명도 한국어로). Gumroad leewmi·xbzrag·jnfgl, Payhip ZkDWY·cJSkL(日本語の絵本)·jW5yt. 남은 것: 공개 중인 6-10·11-15·16-20 ko·ja 설명도 영어(같은 방식으로 번역 필요) / 12/20 밤: ko·ja 묶음 설명 전부 해당 언어로 교체(Gumroad lutcok·ycpfxh·uteqc·xbzrag, Payhip YPWdl·j8kh7·B3aQy·6Xc5n·9PFvl·8kte9·jW5yt, 3-5 ko '믹서트럭' 수정). Gumroad에 없던 3개 신규 공개: 11-15 ja spdso, 16-20 ko brmvzo, 16-20 ja osffaw($19.99, 최신 v2/v3 ZIP 1개, 바이트 크기 원본과 일치). 남은 것: Gumroad 11-15·16-20 en 없음"
+          "note": "Payhip 15건 중 공개 13건(3-5 en·ja 비공개), Gumroad 10건 중 공개 7건(3-5 3언어 비공개) / 12/17 판매 중 묶음 14개 첫 그림을 새 소리 스티커 표지로 교체(사용자 승인) / 12/20 Gumroad 점검: 3-5권 세트 ko·en·ja 3개는 Unpublished(공개 상점에 없음), 6-10·11-15·16-20은 공개 / 12/20 사용자 승인으로 3-5 세트 5곳 공개 완료: 상점 파일이 12/8 v1이었음 → en·ko v2, ja v3로 교체, 첫 그림 set_3-5 스티커 표지, ko·ja 설명을 해당 언어로 새로 씀(Payhip ko jW5yt 설명도 한국어로). Gumroad leewmi·xbzrag·jnfgl, Payhip ZkDWY·cJSkL(日本語の絵本)·jW5yt. 남은 것: 공개 중인 6-10·11-15·16-20 ko·ja 설명도 영어(같은 방식으로 번역 필요) / 12/20 밤: ko·ja 묶음 설명 전부 해당 언어로 교체(Gumroad lutcok·ycpfxh·uteqc·xbzrag, Payhip YPWdl·j8kh7·B3aQy·6Xc5n·9PFvl·8kte9·jW5yt, 3-5 ko '믹서트럭' 수정). Gumroad에 없던 3개 신규 공개: 11-15 ja spdso, 16-20 ko brmvzo, 16-20 ja osffaw($19.99, 최신 v2/v3 ZIP 1개, 바이트 크기 원본과 일치). 12/20 23:4x Gumroad en 11-15 rdqhr·16-20 feqxqt 신규 공개($19.99, v2 ZIP 1개, 바이트 일치) → Gumroad·Payhip 모두 4세트×3언어 12개 갖춤"
         }
       ]
     },
@@ -1483,6 +1483,10 @@
       }
     ],
     "decisions": [
+      {
+        "d": "2026-12-20",
+        "t": "사용자: 부크크 표지 교체는 비용 드는 방법 안 함, 무료 방법으로. 부크크 고객센터 문의 등록(23:30, 무료 교체·판매중지 후 재등록·ISBN·외부유통 질문, 답변 월요일 이후). 무료 경로가 열리면 바로 쓸 배지 표지 준비(design/bookk-badge, Jua OFL, 500px 판독 확인). 몽글 부크크: 737801 심사요청 중(2~3영업일)이라 대기, 결과 뒤 등록 → 유페이퍼. Gumroad 영어 묶음 2개 신규 공개(승인)"
+      },
       {
         "d": "2026-12-20",
         "t": "사용자 승인: 묶음 ko·ja 설명 전부 해당 언어로 교체, Gumroad에 없던 묶음 3개(11-15 ja, 16-20 ko·ja) 신규 공개 — 완료"
