@@ -1537,6 +1537,11 @@
     "decisions": [
       {
         "d": "2026-12-30",
+        "t": "옛 NIGUS en_01(B0HWYD6ZTX) KDP 판매 중지(Live→Draft Unpublished), 'Power BI on the Job' 시리즈: 1 NIMUS B0HY9P1JLF · 2 NIGUS B0HWY4XDWL · 3 NIGUS B0HTWQ8NHV · 4 NIMUS B0HY7VN53C. 아마존 반영 최대 72시간. en_02·03 재출간 때도 같은 순서(새 판 Live → 옛 판 중지 → 시리즈 교체)",
+        "why": "사용자 승인 12/30 '옛 en_01 판매 중지하고 시리즈 1권으로 연결해줘'"
+      },
+      {
+        "d": "2026-12-30",
         "t": "Payhip·Gumroad 영어 전자책 11종(AI A0~A4·세트, 한국어 학습서 K1~K4·세트) 파일(EPUB·PDF)·표지를 NIMUS판으로 교체, 가격·제목·설명 문장 그대로(설명엔 필명 없음), 공개 페이지 NIGUS 0. 작품5 EN은 두 곳에 상품 없음(KDP만). 그림책·손글씨·TOPIK은 그대로(그림책은 재녹음 때)",
         "why": "12/29 사용자 승인 '기존의 것도 NIMUS로'"
       },
